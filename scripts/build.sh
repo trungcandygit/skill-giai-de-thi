@@ -12,6 +12,6 @@ pdf="$(basename "$out").pdf"
 rm -f "$base.aux" "$base.log" "$base.toc" "$base.out"
 pages=$(pdfinfo "$pdf" | awk '/^Pages/{print $2}')
 words=$(pdftotext "$pdf" - | wc -w | tr -d ' ')
-mkdir -p "${TMPDIR:-/tmp}/giai_de_render"; rm -f "${TMPDIR:-/tmp}/giai_de_render/${base}"-*.png
+mkdir -p "${TMPDIR:-/tmp}/giai_de_render"; find "${TMPDIR:-/tmp}/giai_de_render" -name "${base}-*.png" -delete
 pdftoppm -r 60 -png "$pdf" "${TMPDIR:-/tmp}/giai_de_render/${base}"
 echo "PDF=$dir/$pdf | trang=$pages | tu=$words | Overfull=$of | render=${TMPDIR:-/tmp}/giai_de_render/${base}-*.png"
