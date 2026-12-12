@@ -36,17 +36,22 @@ Văn phong (theo `feedback_exam_answer_style`): văn xuôi như sinh viên viế
 | Định khoản | `\No{635}{175.000}` / `\Co{335}{175.000}` → "Nợ TK 635: 175.000", dòng Có thụt 1 tab. Chỉ số hiệu TK, không ghi tên TK. |
 | Bảng | Kẻ lưới đủ (`|`, `\hline`), trải hết chiều ngang (`tabularx` với `\linewidth`). Không kẻ bảng ở môn lý luận/tự luận thuần trừ khi user muốn. |
 
-### Độ dài chuẩn (đo từ 17 bài đã giao, `pdftotext | wc -w`)
+### Độ dài chuẩn (cập nhật 12/12 theo các bài user duyệt "đúng độ dài", `pdftotext | wc -w`)
 
-| Loại đề | Từ | Trang A4 |
-|---|---|---|
-| Chỉ trắc nghiệm + 1 bài tập ngắn (KTQT) | 450–550 | 1 |
-| Trắc nghiệm có giải thích (luật HĐ tiếng Anh) | 500–600 | 1 |
-| Lý luận chính trị (2 TN + 2 tự luận, user muốn đủ ý) | 1.000–1.150 | 2 |
-| Định lượng: tài chính, NLKT (TN + 3 bài tính) | 600–800 | 2 |
-| Tự luận nghiệp vụ (marketing, QTVP, QTCL) | 800–1.350 | 2 |
-| Luật (Đ/S + tình huống, trích điều) | 1.100–1.400 | 2 |
-| Kiểm toán, thuế (Đ/S + bài tập + bút toán) | 1.200–1.250 | 2–3 |
+Mục tiêu: **đủ ý, không dài**. Mặc định viết ngắn hơn bảng cũ khoảng 10–15% (user 12/12: "ngắn đi 10–15%, đủ ý là ok").
+
+| Loại đề | Từ | Trang A4 | Bài mẫu đã duyệt |
+|---|---|---|---|
+| Chỉ trắc nghiệm + 1 bài tập ngắn (KTQT) | 450–550 | 1 | KTQT De1 671 |
+| Trắc nghiệm có giải thích (luật HĐ tiếng Anh) | 500–600 | 1 | ContractLaw 630 |
+| Triết/lý luận chính trị (2 TN + 2 tự luận, 60 phút) | 1.100–1.180 | 2 | Triết De34 1.154, De37 1.176 |
+| Marketing căn bản (10 Đ/S không giải thích + 5 TN + 2 tự luận) | 850–900 | 2 | MKT De150 866 |
+| Quản trị nghiệp vụ: kiểm soát, QTDN (Đ/S giải thích + tự luận) | 1.000–1.200 | 2 | Kiểm soát De02 1.003, QTDN De3 1.340 |
+| Định lượng + lý thuyết (QTVH: Đ/S + tự luận + 2 bài tính) | 900–1.000 | 2 | QTVH2 De41 961 |
+| Luật (tự luận + tình huống, trích điều) | 1.000–1.200 | 2 | Đấu thầu De22 1.016, LTM De02 1.200 |
+| Kiểm toán, thuế (Đ/S + bài tập + bút toán) | 1.100–1.200 | 2 | |
+
+Phần đề ghi "không cần giải thích" hoặc user nói bỏ giải thích (vd trắc nghiệm Kiểm soát De02) → chỉ ghi "Câu N. Đáp án X." hoặc bảng đáp án.
 
 Nguyên tắc: **gọn đủ nhưng không quá ngắn** — mỗi ý đề hỏi phải có căn cứ + lập luận; bỏ câu dẫn, câu lặp, ví dụ trùng. User nói "ngắn đi X%" → cắt câu chữ, **giữ đủ ý và đáp án**, báo số từ trước/sau và % thực tế; lưu bản cũ `*_v1_dai.tex`.
 
