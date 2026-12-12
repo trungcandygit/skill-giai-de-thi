@@ -28,6 +28,7 @@ Văn phong (theo `feedback_exam_answer_style`): văn xuôi như sinh viên viế
 | Dạng câu | Cách viết |
 |---|---|
 | Trắc nghiệm | Mặc định: "Câu 1. Đáp án D." + 1–2 câu lý do theo bài giảng. User nói "chỉ chọn đáp án" → chỉ ghi đáp án (vd KTQT). Nhiều câu → có thể gom bảng đáp án. |
+| Mọi dạng | Không viết "theo giáo trình", "theo bài giảng", "giáo trình xác định/nhấn mạnh" trong bài làm (thừa, user 12/12). Nêu thẳng nội dung; nguồn chỉ báo cho user ngoài PDF. |
 | Đúng/Sai giải thích | "Nhận định Sai/Đúng." + căn cứ (bài giảng/điều luật) + 1 ví dụ hoặc ngoại lệ. 60–120 từ/ý. |
 | Tự luận lý thuyết | Khái niệm (đúng định nghĩa bài giảng) → các ý/đặc điểm theo thứ tự bài giảng → liên hệ thực tiễn/ví dụ ngắn. |
 | Tình huống luật | Xác định vấn đề → căn cứ **Điều, khoản, điểm, số hiệu văn bản** → áp dụng vào tình tiết → kết luận. Bắt buộc trích điều. |
