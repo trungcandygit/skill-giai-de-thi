@@ -54,6 +54,8 @@ Nguyên tắc: **gọn đủ nhưng không quá ngắn** — mỗi ý đề hỏ
 - Thư mục: `~/Downloads/BaiLam_<Môn>/`, file `<De>.tex` → `BaiLam_<Môn>_<De>.pdf`.
 - Preamble: `cat $T/pre.tex` (chữ) hoặc `$T/pre_math.tex` (có công thức, `\No/\Co`). A4, lề 1,8 cm, STIX Two Text/Math 12pt, giãn dòng 1,1, thụt đầu dòng 1 cm, không số trang.
 - Biên dịch + kiểm tra: `$S/build.sh <file.tex> <tên_pdf>` → in số trang, số từ, **Overfull phải = 0**, render PNG ở `$TMPDIR/giai_de_render/` — mở xem 1 trang (Read ảnh) để chắc không đè chữ, bảng không tràn.
+- Font: dùng file tĩnh `STIXTwoText-*.otf` của TeX Live (bản `.ttf` hệ thống là font biến thiên → xelatex không in đậm được). Ký tự → ≈ ≥ ≤ ⟷ lấy từ STIX Two Math qua `newunicodechar` (preamble đã có).
+- Bảng dài (> 1/2 trang) dùng `xltabular` để tự ngắt trang; cột hẹp dùng `>{\raggedright\arraybackslash}p{..}` tránh giãn chữ.
 - Xong: `open <thư mục>` cho user.
 
 ## 4. Biến thể
@@ -70,4 +72,5 @@ Nguyên tắc: **gọn đủ nhưng không quá ngắn** — mỗi ý đề hỏ
 - Đọc nhầm luật (file "luật đầu tư" ≠ Luật Đấu thầu) → kiểm tra tiêu đề văn bản trước khi trích.
 - Trích điều theo trí nhớ → phải đánh dấu cho user rà hoặc tra web.
 - Đề bị cắt ảnh → làm phần có, xin ảnh phần thiếu, ghép sau.
+- Font biến thiên làm mất chữ đậm và mũi tên hiện ô vuông → dùng preamble của skill, xem render.
 - Định khoản "Nợ 635" thiếu "TK" → luôn dùng macro `\No/\Co`.

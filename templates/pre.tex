@@ -1,7 +1,11 @@
 \documentclass[12pt,a4paper]{article}
 \usepackage[margin=1.8cm]{geometry}
 \usepackage{fontspec}
-\setmainfont{STIX Two Text}
+\setmainfont{STIXTwoText}[Extension=.otf,UprightFont=*-Regular,BoldFont=*-Bold,ItalicFont=*-Italic,BoldItalicFont=*-BoldItalic]
+\newfontfamily\symf{STIXTwoMath-Regular.otf}
+\usepackage{newunicodechar}
+\newunicodechar{→}{{\symf →}}\newunicodechar{⟷}{{\symf ⟷}}\newunicodechar{≈}{{\symf ≈}}
+\newunicodechar{≥}{{\symf ≥}}\newunicodechar{≤}{{\symf ≤}}
 \usepackage{tabularx,array}
 \renewcommand{\arraystretch}{1.3}
 \newcolumntype{C}{>{\centering\arraybackslash}X}

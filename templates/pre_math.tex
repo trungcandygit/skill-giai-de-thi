@@ -3,8 +3,12 @@
 \usepackage{amsmath}
 \usepackage{fontspec}
 \usepackage{unicode-math}
-\setmainfont{STIX Two Text}
-\setmathfont{STIX Two Math}
+\setmainfont{STIXTwoText}[Extension=.otf,UprightFont=*-Regular,BoldFont=*-Bold,ItalicFont=*-Italic,BoldItalicFont=*-BoldItalic]
+\newfontfamily\symf{STIXTwoMath-Regular.otf}
+\usepackage{newunicodechar}
+\newunicodechar{→}{{\symf →}}\newunicodechar{⟷}{{\symf ⟷}}\newunicodechar{≈}{{\symf ≈}}
+\newunicodechar{≥}{{\symf ≥}}\newunicodechar{≤}{{\symf ≤}}
+\setmathfont{STIXTwoMath-Regular.otf}
 \usepackage{tabularx,array}
 \renewcommand{\arraystretch}{1.3}
 \newcolumntype{C}{>{\centering\arraybackslash}X}
