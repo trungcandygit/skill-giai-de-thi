@@ -1,0 +1,17 @@
+#!/bin/zsh
+# build.sh <file.tex> [ten_pdf_xuat]  — biên dịch, đổi tên, báo số trang, số từ, dòng tràn; render PNG để soát
+set -e
+tex=$1; out=${2:-${tex%.tex}}
+dir=$(cd "$(dirname "$tex")" && pwd); base=$(basename "$tex" .tex)
+cd "$dir"
+xelatex -interaction=nonstopmode "$base.tex" >/dev/null || { grep -m5 "^!" "$base.log"; exit 1; }
+xelatex -interaction=nonstopmode "$base.tex" >/dev/null
+of=$(grep -c "Overfull" "$base.log" || true)
+[ "$base" != "$(basename "$out")" ] && mv "$base.pdf" "$(basename "$out").pdf"
+pdf="$(basename "$out").pdf"
+rm -f "$base.aux" "$base.log" "$base.toc" "$base.out"
+pages=$(pdfinfo "$pdf" | awk '/^Pages/{print $2}')
+words=$(pdftotext "$pdf" - | wc -w | tr -d ' ')
+mkdir -p "${TMPDIR:-/tmp}/giai_de_render"
+pdftoppm -r 60 -png "$pdf" "${TMPDIR:-/tmp}/giai_de_render/${base}"
+echo "PDF=$dir/$pdf | trang=$pages | tu=$words | Overfull=$of | render=${TMPDIR:-/tmp}/giai_de_render/${base}-*.png"

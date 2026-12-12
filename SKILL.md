@@ -1,0 +1,73 @@
+---
+name: giai-de-thi
+description: Giải đề thi đại học (NEU, PTIT, EHOU... trắc nghiệm, đúng/sai giải thích, tự luận, bài tập tính toán, tình huống luật, định khoản kế toán) theo đúng bài giảng của môn, viết gọn đủ như bài thi thật và xuất LaTeX → PDF. Cũng dùng để soạn tài liệu ôn thi mang vào phòng thi. Dùng khi user gửi ảnh đề, nói "làm đề", "giải đề", "tiếp đề", "đề số", "đáp án", "bài làm", "theo bài giảng", "tài liệu ôn thi", hoặc gửi file bài giảng kèm đề. Luôn nạp shoulders-of-giants: người khổng lồ ở đây là bài giảng/giáo trình của môn và đề mẫu.
+---
+
+# Giải đề thi theo bài giảng → LaTeX PDF
+
+S = `~/.claude/skills/giai-de-thi/scripts`, T = `~/.claude/skills/giai-de-thi/templates`
+
+## 0. Nạp skill và môi trường (bắt buộc, mỗi phiên)
+
+1. `Skill("shoulders-of-giants")` — áp quy tắc O-74 cho đề thi: **người khổng lồ = bài giảng, giáo trình, ngân hàng đề có lời giải, đề mẫu của chính môn đó.** Lấy khung, thuật ngữ, cách phân loại, công thức, thứ tự bước của bài giảng; không chép nguyên đoạn dài (trừ định nghĩa, điều luật, đáp án trắc nghiệm).
+2. `$S/setup_latex.sh` — nếu máy chưa có xelatex / poppler / pandoc / font STIX Two thì tự cài (Homebrew: mactex-no-gui hoặc basictex; Linux: apt). Không có LaTeX thì không được giao bài dạng khác; cài xong mới làm.
+
+## 1. Tìm và đọc nguồn (độ chính xác cao)
+
+- Dùng file user gửi trước. Nếu không có hoặc thiếu chương: tìm trong máy
+  `mdfind -name "<tên môn>"`, `mdfind "<cụm từ trong đề>"`, `find ~/Downloads ~/Documents -iname "*<viết tắt môn>*"`, kể cả `.zip`, `.docx`, thư mục Zalo Received Files.
+- Chuyển sang txt: `$S/lecture2txt.sh <file...>` (pdf/docx/pptx/zip). 0 từ = PDF scan → OCR (tesseract `-l vie`) hoặc tìm bản OCR có sẵn.
+- **grep từng câu** theo từ khóa đặc trưng của đề (`grep -n -i -E "..."`), đọc đoạn quanh kết quả bằng `sed -n a,bp`. Câu nào trùng ngân hàng đề có lời giải → lấy đáp án đó và ghi nhận "trùng nguyên văn".
+- Văn bản pháp luật, thuế, chuẩn mực: dùng **bản mới nhất còn hiệu lực**. Không có trong máy thì WebSearch (thuvienphapluat, luatvietnam, chinhphu.vn) để xác nhận số hiệu, điều, khoản. Môn dạy theo luật cũ thì viết theo bài giảng và thêm 1 câu về luật mới.
+- Không tìm thấy căn cứ → làm theo lý thuyết chuẩn và **báo rõ cho user** câu nào không đối chiếu được. Không bịa số điều.
+
+## 2. Viết bài làm: gọn đủ như bài thi thật
+
+Văn phong (theo `feedback_exam_answer_style`): văn xuôi như sinh viên viết tay, mở thẳng "Câu 1." — **không dòng tiêu đề** ("BÀI LÀM – …"), không header trang trí, không bullet trong tự luận, không in đậm rải rác.
+
+| Dạng câu | Cách viết |
+|---|---|
+| Trắc nghiệm | Mặc định: "Câu 1. Đáp án D." + 1–2 câu lý do theo bài giảng. User nói "chỉ chọn đáp án" → chỉ ghi đáp án (vd KTQT). Nhiều câu → có thể gom bảng đáp án. |
+| Đúng/Sai giải thích | "Nhận định Sai/Đúng." + căn cứ (bài giảng/điều luật) + 1 ví dụ hoặc ngoại lệ. 60–120 từ/ý. |
+| Tự luận lý thuyết | Khái niệm (đúng định nghĩa bài giảng) → các ý/đặc điểm theo thứ tự bài giảng → liên hệ thực tiễn/ví dụ ngắn. |
+| Tình huống luật | Xác định vấn đề → căn cứ **Điều, khoản, điểm, số hiệu văn bản** → áp dụng vào tình tiết → kết luận. Bắt buộc trích điều. |
+| Bài tập tính toán | **Công thức tổng quát trước, rồi thay số, rồi kết quả** (đơn vị). Giả định ghi rõ 1 câu. Số liệu do Python tính, không tính nhẩm. |
+| Định khoản | `\No{635}{175.000}` / `\Co{335}{175.000}` → "Nợ TK 635: 175.000", dòng Có thụt 1 tab. Chỉ số hiệu TK, không ghi tên TK. |
+| Bảng | Kẻ lưới đủ (`|`, `\hline`), trải hết chiều ngang (`tabularx` với `\linewidth`). Không kẻ bảng ở môn lý luận/tự luận thuần trừ khi user muốn. |
+
+### Độ dài chuẩn (đo từ 17 bài đã giao, `pdftotext | wc -w`)
+
+| Loại đề | Từ | Trang A4 |
+|---|---|---|
+| Chỉ trắc nghiệm + 1 bài tập ngắn (KTQT) | 450–550 | 1 |
+| Trắc nghiệm có giải thích (luật HĐ tiếng Anh) | 500–600 | 1 |
+| Lý luận chính trị (2 TN + 2 tự luận) | 700–800 | 1 |
+| Định lượng: tài chính, NLKT (TN + 3 bài tính) | 600–800 | 2 |
+| Tự luận nghiệp vụ (marketing, QTVP, QTCL) | 800–1.350 | 2 |
+| Luật (Đ/S + tình huống, trích điều) | 1.100–1.400 | 2 |
+| Kiểm toán, thuế (Đ/S + bài tập + bút toán) | 1.200–1.250 | 2–3 |
+
+Nguyên tắc: **gọn đủ nhưng không quá ngắn** — mỗi ý đề hỏi phải có căn cứ + lập luận; bỏ câu dẫn, câu lặp, ví dụ trùng. User nói "ngắn đi X%" → cắt câu chữ, **giữ đủ ý và đáp án**, báo số từ trước/sau và % thực tế; lưu bản cũ `*_v1_dai.tex`.
+
+## 3. Xuất LaTeX → PDF
+
+- Thư mục: `~/Downloads/BaiLam_<Môn>/`, file `<De>.tex` → `BaiLam_<Môn>_<De>.pdf`.
+- Preamble: `cat $T/pre.tex` (chữ) hoặc `$T/pre_math.tex` (có công thức, `\No/\Co`). A4, lề 1,8 cm, STIX Two Text/Math 12pt, giãn dòng 1,1, thụt đầu dòng 1 cm, không số trang.
+- Biên dịch + kiểm tra: `$S/build.sh <file.tex> <tên_pdf>` → in số trang, số từ, **Overfull phải = 0**, render PNG ở `$TMPDIR/giai_de_render/` — mở xem 1 trang (Read ảnh) để chắc không đè chữ, bảng không tràn.
+- Xong: `open <thư mục>` cho user.
+
+## 4. Biến thể
+
+- **Bản cho sinh viên khác cùng đề**: cùng đáp án, viết lại câu chữ + đổi ví dụ; `python3 $S/overlap8.py a.pdf b.pdf` → sửa đến khi chỉ còn trùng đáp án/thuật ngữ bắt buộc.
+- **Tài liệu ôn thi mang vào phòng (được dùng tài liệu giấy)**: khổ A4, chữ 10–10,5pt, 2 cột hoặc lề hẹp 1,2 cm, mục lục đánh số; thứ tự: (1) cấu trúc đề + khung trả lời mẫu cho từng dạng, (2) mẫu theo từng chủ đề của đề mẫu, (3) tóm tắt từng chương theo slide (định nghĩa nguyên văn), (4) ngân hàng Đ/S có giải thích, (5) ngân hàng trắc nghiệm có đáp án, (6) giải các đề mẫu, (7) bảng tra thuật ngữ. Bảng kẻ lưới, tra nhanh.
+
+## 5. Báo cáo cho user (tiếng Việt, ngắn)
+
+Đáp án tóm tắt (bảng 1 dòng cho TN), mỗi câu 1 dòng kết luận + căn cứ chính; **nêu rõ chỗ chưa chắc / giả định / phần không có trong bài giảng**; đường dẫn PDF. Không nhắc lại toàn bài.
+
+## Lỗi đã gặp (đừng lặp)
+
+- Đọc nhầm luật (file "luật đầu tư" ≠ Luật Đấu thầu) → kiểm tra tiêu đề văn bản trước khi trích.
+- Trích điều theo trí nhớ → phải đánh dấu cho user rà hoặc tra web.
+- Đề bị cắt ảnh → làm phần có, xin ảnh phần thiếu, ghép sau.
+- Định khoản "Nợ 635" thiếu "TK" → luôn dùng macro `\No/\Co`.
