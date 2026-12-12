@@ -42,13 +42,15 @@ Văn phong (theo `feedback_exam_answer_style`): văn xuôi như sinh viên viế
 |---|---|---|
 | Chỉ trắc nghiệm + 1 bài tập ngắn (KTQT) | 450–550 | 1 |
 | Trắc nghiệm có giải thích (luật HĐ tiếng Anh) | 500–600 | 1 |
-| Lý luận chính trị (2 TN + 2 tự luận) | 700–800 | 1 |
+| Lý luận chính trị (2 TN + 2 tự luận, user muốn đủ ý) | 1.000–1.150 | 2 |
 | Định lượng: tài chính, NLKT (TN + 3 bài tính) | 600–800 | 2 |
 | Tự luận nghiệp vụ (marketing, QTVP, QTCL) | 800–1.350 | 2 |
 | Luật (Đ/S + tình huống, trích điều) | 1.100–1.400 | 2 |
 | Kiểm toán, thuế (Đ/S + bài tập + bút toán) | 1.200–1.250 | 2–3 |
 
 Nguyên tắc: **gọn đủ nhưng không quá ngắn** — mỗi ý đề hỏi phải có căn cứ + lập luận; bỏ câu dẫn, câu lặp, ví dụ trùng. User nói "ngắn đi X%" → cắt câu chữ, **giữ đủ ý và đáp án**, báo số từ trước/sau và % thực tế; lưu bản cũ `*_v1_dai.tex`.
+
+**Mặc định đề 60 phút (user 12/12):** viết bản đủ ý trước, rồi **tự cắt 10–20% câu chữ** trước khi giao (gộp câu, bỏ câu dẫn và câu kết lặp ý, bỏ ví dụ thứ hai), giữ đủ mọi ý và đáp án; không cắt xuống dưới cận dưới của bảng. Báo số từ sau khi cắt.
 
 ## 3. Xuất LaTeX → PDF
 
