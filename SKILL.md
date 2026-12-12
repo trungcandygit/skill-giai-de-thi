@@ -61,7 +61,7 @@ Nguyên tắc: **gọn đủ nhưng không quá ngắn** — mỗi ý đề hỏ
 ## 4. Biến thể
 
 - **Bản cho sinh viên khác cùng đề**: cùng đáp án, viết lại câu chữ + đổi ví dụ; `python3 $S/overlap8.py a.pdf b.pdf` → sửa đến khi chỉ còn trùng đáp án/thuật ngữ bắt buộc.
-- **Tài liệu ôn thi mang vào phòng (được dùng tài liệu giấy)**: khổ A4, chữ 10–10,5pt, 2 cột hoặc lề hẹp 1,2 cm, mục lục đánh số; thứ tự: (1) cấu trúc đề + khung trả lời mẫu cho từng dạng, (2) mẫu theo từng chủ đề của đề mẫu, (3) tóm tắt từng chương theo slide (định nghĩa nguyên văn), (4) ngân hàng Đ/S có giải thích, (5) ngân hàng trắc nghiệm có đáp án, (6) giải các đề mẫu, (7) bảng tra thuật ngữ. Bảng kẻ lưới, tra nhanh.
+- **Tài liệu ôn thi mang vào phòng (được dùng tài liệu giấy)**: khổ A4, chữ 10–10,5pt, 2 cột hoặc lề hẹp 1,2 cm, mục lục đánh số; thứ tự: (1) cấu trúc đề + khung trả lời mẫu cho từng dạng, (2) mẫu theo từng chủ đề của đề mẫu, (3) tóm tắt từng chương theo slide (định nghĩa nguyên văn), (4) ngân hàng Đ/S có giải thích, (5) ngân hàng trắc nghiệm có đáp án, (6) **chép đủ các đề mẫu (câu hỏi, mọi phương án, bảng dữ liệu) kèm lời giải đầy đủ từng câu** như bài thi, không chỉ bảng đáp án, (7) bảng tra thuật ngữ. Bảng kẻ lưới, tra nhanh.
 
 ## 5. Báo cáo cho user (tiếng Việt, ngắn)
 
