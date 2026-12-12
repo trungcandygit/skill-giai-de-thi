@@ -51,6 +51,12 @@ Mục tiêu: **đủ ý, không dài**. Mặc định viết ngắn hơn bảng 
 | Luật (tự luận + tình huống, trích điều) | 1.000–1.200 | 2 | Đấu thầu De22 1.016, LTM De02 1.200 |
 | Kiểm toán, thuế (Đ/S + bài tập + bút toán) | 1.100–1.200 | 2 | |
 
+**Sàn và trần số từ (bắt buộc, user 12/12):** cột "Từ" là khoảng cứng, đầu dưới là SÀN, đầu trên là TRẦN. Luôn build với tham số khoảng: `$S/build.sh X.tex TEN 1000-1200`. Script báo `VUOT TRAN`/`DUOI SAN` và thoát mã 2, khi đó chưa được giao bài.
+- Vượt trần: cắt câu dẫn, câu kết lặp ý, ví dụ thứ hai, gộp câu; giữ đủ ý, đáp án, căn cứ. Lưu bản cũ `*_v1_dai.tex`.
+- Dưới sàn: soát lại xem đã đủ ý đề hỏi chưa (khái niệm, căn cứ/điều luật, lập luận, ví dụ). Bổ sung ý còn thiếu, không độn chữ.
+- Đề nhiều phần hơn mẫu (vd 6 Đ/S + 2 tự luận + tình huống): trần được nới tối đa +10%, ghi rõ khi báo cáo.
+- Loại đề chưa có trong bảng: lấy dòng gần nhất, báo user khoảng đã dùng.
+
 Phần đề ghi "không cần giải thích" hoặc user nói bỏ giải thích (vd trắc nghiệm Kiểm soát De02) → chỉ ghi "Câu N. Đáp án X." hoặc bảng đáp án.
 
 Nguyên tắc: **gọn đủ nhưng không quá ngắn** — mỗi ý đề hỏi phải có căn cứ + lập luận; bỏ câu dẫn, câu lặp, ví dụ trùng. User nói "ngắn đi X%" → cắt câu chữ, **giữ đủ ý và đáp án**, báo số từ trước/sau và % thực tế; lưu bản cũ `*_v1_dai.tex`.
