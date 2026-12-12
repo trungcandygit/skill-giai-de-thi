@@ -50,6 +50,11 @@ Mục tiêu: **đủ ý, không dài**. Mặc định viết ngắn hơn bảng 
 | Định lượng + lý thuyết (QTVH: Đ/S + tự luận + 2 bài tính) | 900–1.000 | 2 | QTVH2 De41 961 |
 | Luật (tự luận + tình huống, trích điều) | 1.000–1.200 | 2 | Đấu thầu De22 1.016, LTM De02 1.200 |
 | Kiểm toán, thuế (Đ/S + bài tập + bút toán) | 1.100–1.200 | 2 | |
+| Tài chính tiền tệ, NHTW (TN chỉ đáp án + 2–3 tự luận phân biệt/phân tích) | 700–780 | 1–2 | TCTT De3 702 (user cắt 15% từ 824), NHTW De4 737 |
+| Quản trị nhân lực (2 Đ/S giải thích + 2 tự luận liên hệ đơn vị) | 950–1.020 | 2 | QTNL De01 1.016 (user cắt 2 lần, tổng −15% từ 1.194) |
+| Kế toán công/định khoản (Đ/S + 2 bài định khoản) | 800–900 | 3 | KTC De125.4 876 |
+
+**Xu hướng user 12/12:** các bài viết ở đầu trên khoảng đều bị yêu cầu cắt thêm 10–15%. Viết lần đầu nhắm **nửa dưới** khoảng (gần sàn), không nhắm trần. Đề "liên hệ đơn vị anh/chị" → mỗi câu chỉ: thực trạng ngắn → 1 điểm nghẽn/hạn chế chính → giải pháp, không kể lể quy trình chi tiết.
 
 **Sàn và trần số từ (bắt buộc, user 12/12):** cột "Từ" là khoảng cứng, đầu dưới là SÀN, đầu trên là TRẦN. Luôn build với tham số khoảng: `$S/build.sh X.tex TEN 1000-1200`. Script báo `VUOT TRAN`/`DUOI SAN` và thoát mã 2, khi đó chưa được giao bài.
 - Vượt trần: cắt câu dẫn, câu kết lặp ý, ví dụ thứ hai, gộp câu; giữ đủ ý, đáp án, căn cứ. Lưu bản cũ `*_v1_dai.tex`.
