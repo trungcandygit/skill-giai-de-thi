@@ -50,7 +50,7 @@ Văn phong (theo `feedback_exam_answer_style`): văn xuôi như sinh viên viế
 
 Nguyên tắc: **gọn đủ nhưng không quá ngắn** — mỗi ý đề hỏi phải có căn cứ + lập luận; bỏ câu dẫn, câu lặp, ví dụ trùng. User nói "ngắn đi X%" → cắt câu chữ, **giữ đủ ý và đáp án**, báo số từ trước/sau và % thực tế; lưu bản cũ `*_v1_dai.tex`.
 
-**Mặc định đề 60 phút (user 12/12):** viết bản đủ ý trước, rồi **tự cắt 10–20% câu chữ** trước khi giao (gộp câu, bỏ câu dẫn và câu kết lặp ý, bỏ ví dụ thứ hai), giữ đủ mọi ý và đáp án; không cắt xuống dưới cận dưới của bảng. Báo số từ sau khi cắt.
+**Thời lượng đề (user 12/12):** phần lớn là đề **90 phút** → độ dài theo bảng trên, gọn đủ, không quá ngắn. Đề ghi **60 phút** → viết bản đủ ý rồi **tự cắt 10–20% câu chữ** (gộp câu, bỏ câu dẫn/câu kết lặp ý, bỏ ví dụ thứ hai), giữ đủ ý và đáp án. Đề không ghi thời gian → coi là 90 phút. Báo số từ khi giao.
 
 ## 3. Xuất LaTeX → PDF
 
