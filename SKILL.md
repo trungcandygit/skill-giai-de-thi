@@ -87,4 +87,5 @@ Nguyên tắc: **gọn đủ nhưng không quá ngắn** — mỗi ý đề hỏ
 - Trích điều theo trí nhớ → phải đánh dấu cho user rà hoặc tra web.
 - Đề bị cắt ảnh → làm phần có, xin ảnh phần thiếu, ghép sau.
 - Font biến thiên làm mất chữ đậm và mũi tên hiện ô vuông → dùng preamble của skill, xem render.
+- Kế toán công (12/12): lấy số hiệu TK từ ngân hàng câu hỏi cũ (TT107: 3371, 36611, 014) thay vì Phụ lục I của TT24/2024 → sai. Chế độ kế toán, thuế: luôn mở **toàn văn có phụ lục hệ thống TK** (máy user: `~/Downloads/Thông tư KTC.txt` = TT24 đầy đủ; PDF "Thông tư 24_2024..." chỉ là phần thân), đối chiếu từng TK đề dùng; ngân hàng đề soạn theo văn bản cũ chỉ để tham khảo cách hỏi.
 - Định khoản "Nợ 635" thiếu "TK" → luôn dùng macro `\No/\Co`.
