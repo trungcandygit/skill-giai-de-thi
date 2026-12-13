@@ -33,6 +33,7 @@ Văn phong (theo `feedback_exam_answer_style`): văn xuôi như sinh viên viế
 | Tự luận lý thuyết | Khái niệm (đúng định nghĩa bài giảng) → các ý/đặc điểm theo thứ tự bài giảng → liên hệ thực tiễn/ví dụ ngắn. |
 | Tình huống luật | Xác định vấn đề → căn cứ **Điều, khoản, điểm, số hiệu văn bản** → áp dụng vào tình tiết → kết luận. Bắt buộc trích điều. |
 | Bài tập tính toán | **Công thức tổng quát trước, rồi thay số, rồi kết quả** (đơn vị). Giả định ghi rõ 1 câu. Số liệu do Python tính, không tính nhẩm. |
+| Phép tính trong bài | **Mỗi phép tính một dòng riêng** (đoạn riêng hoặc công thức hiển thị), không viết nhiều phép tính nối nhau trong một đoạn văn (user 13/12, TCDN, kiểm toán). Đề yêu cầu chọn mẫu/chọn phương án → phải **chọn ra cụ thể** (liệt kê phần tử được chọn), không chỉ mô tả cách chọn. |
 | Định khoản | `\No{635}{175.000}` / `\Co{335}{175.000}` → "Nợ TK 635: 175.000", dòng Có thụt 1 tab. Chỉ số hiệu TK, không ghi tên TK. |
 | Bảng | Kẻ lưới đủ (`|`, `\hline`), trải hết chiều ngang (`tabularx` với `\linewidth`). Không kẻ bảng ở môn lý luận/tự luận thuần trừ khi user muốn. |
 
