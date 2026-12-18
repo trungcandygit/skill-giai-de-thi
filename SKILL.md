@@ -7,6 +7,20 @@ description: Giải đề thi đại học (NEU, PTIT, EHOU... trắc nghiệm, 
 
 S = `~/.claude/skills/giai-de-thi/scripts`, T = `~/.claude/skills/giai-de-thi/templates`
 
+## ⚡ Quy trình TỐC ĐỘ CAO (user 18/12/2026 — mặc định cho mọi đề)
+
+Ưu tiên số 1 là **nhanh**: AGY làm phần tìm và đọc, Claude chỉ quyết định đáp án và viết bài.
+
+1. **Tìm bài giảng trong máy trước** (không tốn token, vài giây): `$S/find_lectures.sh "<tên môn>" "<viết tắt>" "<cụm từ đặc trưng trong đề>"` → txt ở `$TMPDIR/giai_de_src`. Chỉ khi máy không có mới xin user hoặc tìm web.
+2. **Điều phối AGY ngay, song song** (chạy nền trong lúc Claude xem ảnh đề):
+   `python3 $S/agy_prep.py --images <ảnh đề...> [--web]` → `$TMPDIR/giai_de_agy/de.json` (đề chép lại) + `tra.json` (đáp án gợi ý, căn cứ file:dòng, độ chắc). Model rẻ nhất trước (gemini-4-neon-low → carbon-low → …), ≤8 tiến trình agy tổng, `nice`. Đề luật/thuế dùng `--web` để AGY tìm văn bản mới nhất. Có đề dạng text thì ghi de.json tay rồi `--de de.json`.
+3. **Claude quyết định**: đọc ảnh đề + tra.json; câu `chac_chan` khác `cao` hoặc không có căn cứ → tự grep kiểm lại (bước 1 cũ). Không tin nguyên AGY ở số điều luật, số TK, con số.
+4. **Gửi ẢNH ĐÁP ÁN NGAY** khi đã chốt, trước khi viết bài đầy đủ: ghi `dap_an.txt` (mỗi dòng "Câu 1: B" / "Câu 2: Sai – căn cứ ngắn" / kết quả bài tính) rồi `$S/quick_answer.sh dap_an.txt DapAn_<De>` → PNG tự mở cho user; đồng thời in bảng đáp án 1 dòng trong chat.
+5. Sau đó mới viết bài đầy đủ (mục 2–3), build PDF.
+6. **Xong là dọn**: `$S/finalize.sh ~/Downloads/BaiLam_<Môn>` → chuyển hết .tex/.aux/.log/bản v1/PNG sang `$TMPDIR/giai_de_tex_bak/` (sửa lại thì lấy từ đó), thư mục chỉ còn file giải PDF, **tự mở thư mục** cho user.
+
+Không chạy lại pipeline nặng (ARS/academic-pipeline) cho đề thi: đây không phải bài báo.
+
 ## 0. Nạp skill và môi trường (bắt buộc, mỗi phiên)
 
 1. `Skill("shoulders-of-giants")` — áp quy tắc O-74 cho đề thi: **người khổng lồ = bài giảng, giáo trình, ngân hàng đề có lời giải, đề mẫu của chính môn đó.** Lấy khung, thuật ngữ, cách phân loại, công thức, thứ tự bước của bài giảng; không chép nguyên đoạn dài (trừ định nghĩa, điều luật, đáp án trắc nghiệm).
@@ -76,7 +90,7 @@ Nguyên tắc: **gọn đủ nhưng không quá ngắn** — mỗi ý đề hỏ
 - Biên dịch + kiểm tra: `$S/build.sh <file.tex> <tên_pdf>` → in số trang, số từ, **Overfull phải = 0**, render PNG ở `$TMPDIR/giai_de_render/` — mở xem 1 trang (Read ảnh) để chắc không đè chữ, bảng không tràn.
 - Font: dùng file tĩnh `STIXTwoText-*.otf` của TeX Live (bản `.ttf` hệ thống là font biến thiên → xelatex không in đậm được). Ký tự → ≈ ≥ ≤ ⟷ lấy từ STIX Two Math qua `newunicodechar` (preamble đã có).
 - Bảng dài (> 1/2 trang) dùng `xltabular` để tự ngắt trang; cột hẹp dùng `>{\raggedright\arraybackslash}p{..}` tránh giãn chữ.
-- Xong: `open <thư mục>` cho user.
+- Xong: `$S/finalize.sh <thư mục>` — xoá khỏi thư mục mọi file trung gian (tex, log, bản v1, png), chỉ để PDF bài giải, rồi tự mở thư mục.
 
 ## 4. Biến thể
 
